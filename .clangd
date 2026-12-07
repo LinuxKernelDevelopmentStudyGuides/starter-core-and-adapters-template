@@ -99,3 +99,11 @@ CompileFlags:
   Add:
     - -std=gnu11
     # core-include: userspace
+
+---
+# Standalone .h files need an explicit C language in clangd's fallback command.
+If:
+  PathMatch: '(driver|userspace)/.*\.h'
+CompileFlags:
+  Remove: [-x]
+  Add: [-xc-header]

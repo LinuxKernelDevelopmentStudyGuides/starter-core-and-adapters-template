@@ -18,3 +18,10 @@ cp -- "$config_file" "$temp_dir/first-run"
 make -C "$project_dir" all
 cmp -- "$temp_dir/first-run" "$config_file"
 cmp -- "$repo_dir/.clangd" "$config_file.bak"
+
+for tree in driver userspace; do
+  header="$project_dir/$tree/core/include/probe.h"
+  mkdir -p -- "$(dirname -- "$header")"
+  printf '%s\n' '_Static_assert(__STDC_VERSION__ == 201112L, "expected C11");' > "$header"
+  clangd --enable-config --check="$header" --log=error
+done
