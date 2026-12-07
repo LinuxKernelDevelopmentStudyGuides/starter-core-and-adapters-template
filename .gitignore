@@ -1,0 +1,58 @@
+# Linux executables often have no extension. Keep directories and dotted files visible.
+*
+!*/
+!*.*
+!Makefile
+!makefile
+!GNUmakefile
+!Kbuild
+!Kconfig
+!README
+!LICENSE
+!COPYING
+!NOTICE
+
+# Build output directories may contain binaries with any name.
+build/
+bin/
+out/
+
+# Compiled programs and libraries
+*.elf
+*.bin
+*.out
+*.[Ee][Xx][Ee]
+*.[Cc][Oo][Mm]
+*.run
+*.AppImage
+*.app/
+*.o
+*.obj
+*.a
+*.so
+*.so.*
+*.dll
+*.dylib
+*.d
+
+# External kernel module builds
+*.ko
+*.ko.gz
+*.ko.xz
+*.ko.zst
+*.mod
+*.mod.c
+.*.cmd
+.tmp_versions/
+Module.symvers
+modules.order
+
+# Local clangd, editor, and OS files
+.cache/clangd/
+.clangd.bak
+.clangd.tmp.*
+compile_commands.json
+*.swp
+*.swo
+*~
+.DS_Store

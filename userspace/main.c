@@ -1,0 +1,1 @@
+/* Wire the userspace test core to its adapters here. */

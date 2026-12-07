@@ -1,0 +1,1 @@
+/* Wire the driver core to its hardware adapters at the module entry points. */

@@ -1,0 +1,101 @@
+# Linux kernel module / driver and userspace settings for clangd
+#
+# Run make all to refresh the x86-64 kernel header paths and populate the
+# marked core include paths for driver/ and userspace/.
+#
+# This controls editor parsing, completion, and navigation.
+# The actual kernel module must still be compiled through Kbuild.
+#
+# This is a manual starter template. For more complex projects,
+# a compile_commands.json generated from the build is more accurate.
+
+If:
+  PathMatch: driver/.*
+
+CompileFlags:
+  # Use these manual settings without borrowing compile_commands.json
+  # from a parent directory.
+  #
+  # When moving to a generated compilation database:
+  #   - Change None to Ancestors.
+  #   - Replace these manual flags with the build-derived settings.
+  CompilationDatabase: None
+
+  Add:
+    # core-include: driver
+
+    # GNU C11 with GNU extensions used by kernel code.
+    - -std=gnu11
+
+    # Allow additional anonymous struct/union member extensions.
+    # Retained from your existing configuration.
+    - -fms-extensions
+
+    # Enable kernel-internal declarations.
+    - -D__KERNEL__
+
+    # Parse the source as a loadable kernel module.
+    - -DMODULE
+
+    # Editor-only module name for logging and metadata macros.
+    # Kbuild supplies the actual module name during compilation.
+    - '-DKBUILD_MODNAME="editor_module"'
+
+    # Load CONFIG_* definitions and kernel configuration helpers.
+    # kconfig.h already includes generated/autoconf.h.
+    - -include
+    - /usr/src/linux-headers-7.0.0-42-generic/include/linux/kconfig.h
+
+    # Load kernel compiler attributes and type annotations.
+    - -include
+    - /usr/src/linux-headers-7.0.0-42-generic/include/linux/compiler_types.h
+
+    # Architecture-specific internal headers.
+    # Other architectures require different paths and target settings.
+    - -I/usr/src/linux-headers-7.0.0-42-generic/arch/x86/include
+
+    # Generated architecture headers, including generated asm headers.
+    - -I/usr/src/linux-headers-7.0.0-42-generic/arch/x86/include/generated
+
+    # Common kernel-internal headers.
+    - -I/usr/src/linux-headers-7.0.0-42-generic/include
+
+    # Generated kernel headers.
+    - -I/usr/src/linux-headers-7.0.0-42-generic/include/generated
+
+    # Architecture-specific userspace ABI definitions.
+    # Kernel headers also use these definitions.
+    - -I/usr/src/linux-headers-7.0.0-42-generic/arch/x86/include/uapi
+
+    # Generated architecture-specific ABI headers.
+    - -I/usr/src/linux-headers-7.0.0-42-generic/arch/x86/include/generated/uapi
+
+    # Common userspace ABI definitions.
+    - -I/usr/src/linux-headers-7.0.0-42-generic/include/uapi
+
+    # Generated common ABI headers.
+    - -I/usr/src/linux-headers-7.0.0-42-generic/include/generated/uapi
+
+Index:
+  # Build an index for completion, references, and symbol navigation.
+  Background: Build
+
+Completion:
+  # Complete symbols without automatically inserting extra includes.
+  HeaderInsertion: Never
+
+Diagnostics:
+  # Disable include-cleanup suggestions, which can be distracting
+  # with kernel headers that expose declarations indirectly.
+  # Compiler errors and other diagnostics remain enabled.
+  UnusedIncludes: None
+
+---
+If:
+  PathMatch: userspace/.*
+
+CompileFlags:
+  CompilationDatabase: None
+  Add:
+    - -std=gnu11
+    # core-include: userspace
